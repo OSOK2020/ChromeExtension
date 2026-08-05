@@ -13,12 +13,28 @@ const deleteBtn = document.getElementById('delete-btn')
 // Get the leads from the localStorage - PS: JSON.parse()
 // Store it in a variable, leadsFromLocalStorage
 const leadsFromLocalStorage = JSON.parse(localStorage.getItem("myLeads"))
+// 1. Grab the SAVE TAB button and store it in a tabBtn variable
+const tabBtn = document.getElementById('tab-btn')
+
 // 1. Check if leadsFromLocalStorage is truthy
 // 2. If so, set myLeads to its value and call render()
 if (leadsFromLocalStorage) {
     myLeads = leadsFromLocalStorage
     render(myLeads)
 }
+/*const tabs = [
+    {
+        url: "https://www.linkedin.com/in/odia-okhiria/"
+    }
+]*/
+// 2. Listen for clicks on tabBtn. Log Odia's LinkedIn URL to the console
+tabBtn.addEventListener("click", function(){
+    chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+        myLeads.push(tabs[0].url)
+        localStorage.setItem("myLeads", JSON.stringify(myLeads))
+        render(myLeads)
+    })
+})
 // 2. Listen for double clicks on the delete button (google it!)
 // 3. When clicked, clear localStorage, myLeads, and the DOM
 deleteBtn.addEventListener("dblclick", function() {
